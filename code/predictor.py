@@ -146,15 +146,15 @@ class Predictor:
         graph = self._graph
 
         for node in graph.nodes():
-            if graph.nodes[node]["label"] != None:
+            if graph.nodes[node]["label"] is not None:
                 for nbr in graph.neighbors(node):
-                    if graph.nodes[nbr]["label"] == None:
+                    if graph.nodes[nbr]["label"] is None:
                         self._send_msg_label(node, nbr)
 
         for node in graph.nodes():
-            if graph.nodes[node]["label"] == None:
+            if graph.nodes[node]["label"] is None:
                 for nbr in graph.neighbors(node):
-                    if graph.nodes[nbr]["label"] == None:
+                    if graph.nodes[nbr]["label"] is None:
                         self._send_msg(node, nbr)
 
     def _set_edge_sims(self):
